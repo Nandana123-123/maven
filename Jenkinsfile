@@ -3,6 +3,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -26,9 +27,9 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     withCredentials([
-                        string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')
+                        string(credentialsId: 'Sonarqube-token', variable: 'SONAR_TOKEN')
                     ]) {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=Sonar-jenkins-new -Dsonar.token=%SONAR_TOKEN%'
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=Sonar-jenkins-new -Dsonar.projectName=Sonar-jenkins-new -Dsonar.host.url=http://localhost:9000 -Dsonar.token=%SONAR_TOKEN%'
                     }
                 }
             }
