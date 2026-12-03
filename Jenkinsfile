@@ -2,61 +2,35 @@
 pipeline {
     agent any
 
-    tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.10'
-    }
-
     stages {
-
-        stage('SCM Synchronization') {
+        stage('Checkout') {
             steps {
-                echo 'Fetching source code from GitHub'
                 checkout scm
             }
         }
 
-        stage('Static Verification') {
+        stage('Maven Build') {
             steps {
-                echo 'Validating Maven project'
-                bat 'mvn validate'
+                bat 'mvn clean compile'
             }
         }
 
-        stage('Compilation & Automated Testing') {
+        stage('Maven Test') {
             steps {
-                echo 'Compiling and executing JUnit tests'
-                bat 'mvn clean package'
-            }
-            post {
-                always {
-                    junit '**/target/surefire-reports/*.xml'
-                }
+                bat 'mvn test'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'Starting SonarQube analysis'
-
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                withSonarQubeEnv('SonarQube') {
+                    withCredentials([
+                        string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')
+                    ]) {
+                        bat 'mvn sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.projectKey=Sonar-jenkins-new -Dsonar.token=%SONAR_TOKEN%'
+                    }
                 }
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Build and SonarQube analysis completed successfully!'
-        }
-
-        failure {
-            echo 'Pipeline failed. Check Console Output.'
-        }
-
-        always {
-            echo 'Jenkins pipeline execution completed.'
         }
     }
 }
