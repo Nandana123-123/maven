@@ -1,6 +1,7 @@
 
 package com.example.maven_github_demo;
 
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
@@ -9,8 +10,7 @@ class GradeCalculatorTest {
 
     @Test
     void testTotal() {
-        // Intentional error: actual result is 225, expected is 250
-        assertEquals(250,
+        assertEquals(225,
             GradeCalculator.calculateTotal(75, 68, 82));
     }
 
@@ -37,5 +37,5 @@ class GradeCalculatorTest {
         assertEquals('C',
             GradeCalculator.calculateGrade(50));
     }
-
+    
 }
