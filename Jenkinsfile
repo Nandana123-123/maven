@@ -1,38 +1,68 @@
-
 pipeline {
     agent any
 
-    stages {
+    environment {
+        DOCKER_IMAGE = "nandanaa123/jenkin-docker"
+        IMAGE_TAG = "build-${BUILD_NUMBER}"
+    }
 
+    stages {
         stage('Checkout') {
             steps {
-                checkout scm
-                echo 'GitHub checkout successful'
+                git branch: 'main',
+                    url: 'https://github.com/Nandana123-123/maven'
             }
         }
 
-        stage('Maven Build') {
+        stage('Application Build') {
             steps {
-                bat 'mvn clean compile'
+                echo 'Building Java application...'
+                bat 'mvn clean package'
             }
         }
 
-        stage('Maven Test') {
+        stage('Docker Image Build') {
             steps {
-                bat 'mvn test'
+                echo 'Building Docker image...'
+                bat 'docker build -t nandanaa123/jenkins-docker:build-%BUILD_NUMBER% .'
             }
         }
 
-        stage('SonarQube Analysis') {
+        stage('Docker Image Tagging') {
             steps {
-                withSonarQubeEnv('SonarQube') {
-                    withCredentials([
-                        string(credentialsId: 'Sonarqube-token', variable: 'SONAR_TOKEN')
-                    ]) {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=Sonar-jenkins-new -Dsonar.projectName=Sonar-jenkins-new -Dsonar.host.url=http://localhost:9000 -Dsonar.token=%SONAR_TOKEN%'
-                    }
+                bat '''
+                    docker tag %DOCKER_IMAGE%:%IMAGE_TAG% ^
+                        %DOCKER_IMAGE%:latest
+                '''
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKER_USERNAME',
+                        passwordVariable: 'DOCKER_PASSWORD'
+                    )
+                ]) {
+                    bat '''
+                        echo %DOCKER_PASSWORD%| docker login -u %DOCKER_USERNAME% --password-stdin
+                        docker push %DOCKER_IMAGE%:%IMAGE_TAG%
+                        docker push %DOCKER_IMAGE%:latest
+                        docker logout
+                    '''
                 }
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Docker image successfully pushed to Docker Hub!'
+        }
+        failure {
+            echo 'Pipeline failed. Check the Jenkins console output.'
         }
     }
 }
