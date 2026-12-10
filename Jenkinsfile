@@ -3,9 +3,10 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "nandanaa123/jenkin-docker"
-        IMAGE_TAG = "build-${BUILD_NUMBER}"
-    }
+    DOCKER_IMAGE = "nandanaa123/jenkin-docker"
+    IMAGE_TAG = "build-${BUILD_NUMBER}"
+    PATH = "C:\\Users\\Student-A\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+}
 
     stages {
 
