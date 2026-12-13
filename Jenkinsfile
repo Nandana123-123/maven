@@ -1,69 +1,62 @@
 
 pipeline {
+
     agent any
 
-    // Configure Maven from Jenkins Tools
     tools {
         maven 'Maven3'
     }
 
-    // Trigger automatically when GitHub receives a push
-    triggers {
-        githubPush()
-    }
-
     stages {
 
-        // Stage 1: Checkout GitHub repository
-        stage('GitHub Checkout') {
+        stage('Checkout Code') {
             steps {
-                echo 'Fetching source code from GitHub...'
-
                 git branch: 'main',
-                    url: 'https://github.com/Nandana123-123/maven.git'
+                    url: 'YOUR_GITHUB_REPOSITORY_URL'
             }
         }
 
-        // Stage 2: Check Maven installation
-        stage('Maven Version') {
+        stage('Build Project') {
             steps {
-                echo 'Checking Maven version...'
-
-                bat 'mvn -version'
+                bat 'mvn clean compile'
             }
         }
 
-        // Stage 3: Build Maven project
-        stage('Maven Build') {
+        stage('Run Unit Tests') {
             steps {
-                echo 'Cleaning and building project...'
-
-                bat 'mvn clean package'
+                bat 'mvn test'
             }
         }
 
-        // Stage 4: Verify build output
-        stage('Build Verification') {
+        stage('SonarQube Analysis') {
             steps {
-                echo 'Maven build completed!'
-
-                archiveArtifacts artifacts: 'target/*.jar',
-                    fingerprint: true
+                withCredentials([
+                    string(
+                        credentialsId: 'sonar-token',
+                        variable: 'SONAR_TOKEN'
+                    )
+                ]) {
+                    withSonarQubeEnv('SonarQube-Local') {
+                        bat '''
+                            mvn sonar:sonar ^
+                            -Dsonar.projectKey=jenkin-github-sonarqube ^
+                            -Dsonar.host.url=http://localhost:9000 ^
+                            -Dsonar.token=%SONAR_TOKEN%
+                        '''
+                    }
+                }
             }
         }
+
     }
 
     post {
         success {
-            echo 'SUCCESS: Maven project built successfully!'
+            echo 'Build and SonarQube Analysis Successful!'
         }
 
         failure {
-            echo 'FAILED: Check Jenkins Console Output.'
-        }
-
-        always {
-            echo 'Jenkins pipeline execution completed.'
+            echo 'Pipeline Failed! Check the Jenkins Console Output.'
         }
     }
 }
