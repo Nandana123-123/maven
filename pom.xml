@@ -14,43 +14,35 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
 
-        <!-- SonarQube Configuration -->
-        <sonar.projectKey>sonar-demo</sonar.projectKey>
-        <sonar.projectName>sonar-demo</sonar.projectName>
+        <sonar.projectKey>jenkin-github-sonarqube</sonar.projectKey>
+        <sonar.projectName>jenkin-github-sonarqube</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
-
     </properties>
 
     <dependencies>
-
-        <!-- JUnit 5 for Unit Testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.2</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
         <plugins>
 
-            <!-- Maven Compiler Plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
             </plugin>
 
-            <!-- Maven Surefire Plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
             </plugin>
 
-            <!-- SonarQube Maven Scanner -->
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
