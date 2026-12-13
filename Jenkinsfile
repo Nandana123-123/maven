@@ -2,9 +2,15 @@
 pipeline {
     agent any
 
+    // Maven configuration from Jenkins Tools
+    tools {
+        maven 'Maven3'
+    }
+
     environment {
         DOCKER_IMAGE = "nandanaa123/jenkin-docker"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
+
         PATH = "C:\\Users\\nanda\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
