@@ -1,36 +1,36 @@
 
-name: Maven SonarQube Analysis
+name: Maven Build and Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build:
+    name: Build Maven Project
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Source Code
+      - name: Checkout GitHub Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Set up JDK 17
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: '17'
-          distribution: 'temurin'
           cache: maven
 
-      - name: Build and Test
-        run: mvn -B clean verify
+      - name: Build Maven Project
+        run: mvn clean compile
 
-      - name: SonarQube Analysis
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: >
-          mvn -B sonar:sonar
-          -Dsonar.projectKey=jenkin-github-sonarqube
-          -Dsonar.host.url=${{ secrets.SONAR_HOST_URL }}
+      - name: Run Unit Tests
+        run: mvn test
+
+      - name: Package Application
+        run: mvn package
