@@ -9,20 +9,19 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
+        stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'YOUR_GITHUB_REPOSITORY_URL'
+                checkout scm
             }
         }
 
-        stage('Build Project') {
+        stage('Build') {
             steps {
                 bat 'mvn clean compile'
             }
         }
 
-        stage('Run Unit Tests') {
+        stage('Unit Testing') {
             steps {
                 bat 'mvn test'
             }
@@ -40,6 +39,7 @@ pipeline {
                         bat '''
                             mvn sonar:sonar ^
                             -Dsonar.projectKey=jenkin-github-sonarqube ^
+                            -Dsonar.projectName=jenkin-github-sonarqube ^
                             -Dsonar.host.url=http://localhost:9000 ^
                             -Dsonar.token=%SONAR_TOKEN%
                         '''
@@ -52,11 +52,11 @@ pipeline {
 
     post {
         success {
-            echo 'Build and SonarQube Analysis Successful!'
+            echo 'SUCCESS: Maven Build and SonarQube Analysis Completed!'
         }
 
         failure {
-            echo 'Pipeline Failed! Check the Jenkins Console Output.'
+            echo 'FAILED: Please check Jenkins Console Output.'
         }
     }
 }
