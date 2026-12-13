@@ -1,6 +1,5 @@
 
 pipeline {
-
     agent any
 
     tools {
@@ -8,7 +7,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -27,36 +25,27 @@ pipeline {
             }
         }
 
-        stage('SonarQube Analysis') {
+        stage('Package') {
             steps {
-                withCredentials([
-                    string(
-                        credentialsId: 'sonar-token',
-                        variable: 'SONAR_TOKEN'
-                    )
-                ]) {
-                    withSonarQubeEnv('SonarQube-Local') {
-                        bat '''
-                            mvn sonar:sonar ^
-                            -Dsonar.projectKey=jenkin-github-sonarqube ^
-                            -Dsonar.projectName=jenkin-github-sonarqube ^
-                            -Dsonar.host.url=http://localhost:9000 ^
-                            -Dsonar.token=%SONAR_TOKEN%
-                        '''
-                    }
-                }
+                bat 'mvn package'
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=jenkin-github-sonarqube'
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'SUCCESS: Maven Build and SonarQube Analysis Completed!'
+            echo 'BUILD SUCCESSFUL!'
         }
-
         failure {
-            echo 'FAILED: Please check Jenkins Console Output.'
+            echo 'BUILD FAILED! Check Console Output.'
         }
     }
 }
