@@ -1,35 +1,29 @@
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>maven-github-demo</artifactId>
+    <artifactId>sonar</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
 
         <!-- SonarQube Configuration -->
-        <sonar.projectKey>Sonar-jenkins-new</sonar.projectKey>
-        <sonar.projectName>Sonar-jenkins-new</sonar.projectName>
+        <sonar.projectKey>sonar-demo</sonar.projectKey>
+        <sonar.projectName>sonar-demo</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
+
     </properties>
 
     <dependencies>
 
-        <!-- Selenium -->
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.27.0</version>
-        </dependency>
-
-        <!-- JUnit 5 -->
+        <!-- JUnit 5 for Unit Testing -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -56,7 +50,7 @@
                 <version>3.2.5</version>
             </plugin>
 
-            <!-- SonarQube Plugin -->
+            <!-- SonarQube Maven Scanner -->
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
