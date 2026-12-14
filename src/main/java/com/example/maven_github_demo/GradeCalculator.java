@@ -37,3 +37,4 @@ public class GradeCalculator {
         System.out.println("Grade: " + grade);
     }
 }
+private String unusedMessage = "This variable is never used";
