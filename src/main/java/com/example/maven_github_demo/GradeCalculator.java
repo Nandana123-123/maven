@@ -38,4 +38,15 @@ public class GradeCalculator {
         System.out.println("Average: " + average);
         System.out.println("Grade: " + grade);
     }
+    public boolean isPositive(int number) {
+    if (number > 0) {
+        return true;
+    } else if (number < 0) {
+        return false;
+    } else if (number > 0) {   // redundant: can never be true
+        return true;
+    } else {
+        return false;
+    }
+}
 }
