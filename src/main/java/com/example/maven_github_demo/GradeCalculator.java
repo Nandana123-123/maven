@@ -4,7 +4,7 @@ package com.example.maven_github_demo;
 public class GradeCalculator {
 
     // Intentional code smell for SonarQube
-    private String unusedMessage = "This variable is never used";
+    private int unusedNumber = 100;
 
     public static int calculateTotal(int m1, int m2, int m3) {
         return m1 + m2 + m3;
@@ -25,6 +25,7 @@ public class GradeCalculator {
     }
 
     public static void main(String[] args) {
+
         int m1 = 75;
         int m2 = 68;
         int m3 = 82;
