@@ -22,7 +22,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=Devopscie2'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar -Dsonar.projectKey=Devopscie2'
                 }
             }
         }
@@ -30,7 +30,7 @@ pipeline {
 
     post {
         success {
-            echo 'BUILD SUCCESSFUL!'
+            echo 'BUILD AND SONARQUBE ANALYSIS SUCCESSFUL!'
         }
 
         failure {
